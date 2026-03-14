@@ -1,0 +1,68 @@
+lor: '#333'},
+            title: { display: true, text: 'Day' }
+          },
+          y: {
+            min: 0,
+            max: 100,
+            grid: {color: '#333'},
+            title: { display: true, text: 'Usage (%)' }
+          }
+        },
+        plugins: {
+          legend: {display: true},
+          tooltip: {mode: 'index', intersect: false}
+        },
+        interaction: {
+          mode: 'nearest',
+          intersect: false
+        }
+      }
+    });
+  }
+
+  function renderTable(metric){
+    const data = usageData[metric];
+    let html = <thead><tr><th>Day</th><th>Usage (%)</th></tr></thead><tbody>;
+    days.forEach((day, i) => {
+      html += <tr><td>${day}</td><td>${data[i]}</td></tr>;
+    });
+    html += </tbody>;
+    usageTable.innerHTML = html;
+  }
+
+  function openPopup(metric){
+    metricName.textContent = metric;
+    popup.style.display = 'flex';
+    renderChart(metric);
+    renderTable(metric);
+    showGraphView();
+  }
+
+  function closePopup(){
+    popup.style.display = 'none';
+    if(chart) chart.destroy();
+  }
+
+  function showGraphView(){
+    graphArea.style.display = 'block';
+    dailyArea.style.display = 'none';
+    graphBtn.classList.add('active');
+    dailyBtn.classList.remove('active');
+  }
+  function showDailyView(){
+    graphArea.style.display = 'none';
+    dailyArea.style.display = 'block';
+    dailyBtn.classList.add('active');
+    graphBtn.classList.remove('active');
+  }
+
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => openPopup(btn.dataset.metric));
+  });
+  exitBtn.addEventListener('click', closePopup);
+  graphBtn.addEventListener('click', showGraphView);
+  dailyBtn.addEventListener('click', showDailyView);
+</script>
+
+</body>
+</html>
